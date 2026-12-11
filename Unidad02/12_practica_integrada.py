@@ -3,7 +3,7 @@ import multiprocessing
 import os
 
 
-def calcular_ventas(sucursal, importes, resultados):
+def calculate_sales(sucursal, importes, resultados):
     total = sum(importes)
     resultados.put((sucursal, total, os.getpid()))
 
@@ -20,7 +20,7 @@ if __name__ == "__main__":
 
     for sucursal, importes in ventas.items():
         p = multiprocessing.Process(
-            target=calcular_ventas,
+            target=calculate_sales,
             args=(sucursal, importes, resultados)
         )
         procesos.append(p)
